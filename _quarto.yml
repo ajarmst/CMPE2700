@@ -1,0 +1,33 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "CMPE2700"
+  search: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: notes/index.qmd
+        text: Notes
+      - href: assignments/index.qmd
+        text: Assignments
+      - href: labs/index.qmd
+        text: Labs
+      - href: projects/index.qmd
+        text: Projects
+      - about.qmd
+
+format:
+  html:
+    theme:
+      - litera
+      - brand
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    
+
+
+
