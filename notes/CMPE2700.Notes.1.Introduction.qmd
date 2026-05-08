@@ -1,0 +1,6 @@
+---
+title: "CMPE2700.Notes.1.Introduction"
+format: html
+---
+
+Welcome to CMPE2700 - Data Communictations.  This is a 60 hour course in

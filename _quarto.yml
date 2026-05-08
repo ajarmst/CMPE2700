@@ -18,12 +18,22 @@ website:
       - href: projects/index.qmd
         text: Projects
       - about.qmd
+      
+  sidebar:
+    - id: notes
+      title: Notes
+      style: "docked"
+      contents:
+        - href: notes/index.qmd
+          text: "Notes"
+        - href: notes/CMPE2700.Notes.1.Introduction.qmd
+          text: "1. Introduction"
 
 format:
   html:
-    theme:
-      - litera
-      - brand
+    theme: 
+      - cerulean
+      - branding
     css: styles.css
     toc: true
     toc-depth: 3

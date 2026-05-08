@@ -1,31 +1,21 @@
 [
   {
-    "objectID": "notes/index.html",
-    "href": "notes/index.html",
-    "title": "Notes",
+    "objectID": "notes/CMPE2700.Notes.1.Introduction.html",
+    "href": "notes/CMPE2700.Notes.1.Introduction.html",
+    "title": "CMPE2700.Notes.1.Introduction",
     "section": "",
-    "text": "Notes…"
+    "text": "Welcome to CMPE2700 - Data Communictations. This is a 60 hour course in",
+    "crumbs": [
+      "Notes",
+      "1. Introduction"
+    ]
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "CMPE2700",
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
     "section": "",
-    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
-  },
-  {
-    "objectID": "assignments/index.html",
-    "href": "assignments/index.html",
-    "title": "Assignments",
-    "section": "",
-    "text": "Assignments…"
-  },
-  {
-    "objectID": "labs/index.html",
-    "href": "labs/index.html",
-    "title": "Labs",
-    "section": "",
-    "text": "Labs…"
+    "text": "About this site"
   },
   {
     "objectID": "projects/index.html",
@@ -35,10 +25,34 @@
     "text": "Projects…"
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "labs/index.html",
+    "href": "labs/index.html",
+    "title": "Labs",
     "section": "",
-    "text": "About this site"
+    "text": "Labs…"
+  },
+  {
+    "objectID": "assignments/index.html",
+    "href": "assignments/index.html",
+    "title": "Assignments",
+    "section": "",
+    "text": "Assignments…"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "CMPE2700",
+    "section": "",
+    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+  },
+  {
+    "objectID": "notes/index.html",
+    "href": "notes/index.html",
+    "title": "Notes",
+    "section": "",
+    "text": "Notes…",
+    "crumbs": [
+      "Notes"
+    ]
   }
 ]
