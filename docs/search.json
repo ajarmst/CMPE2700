@@ -54,5 +54,54 @@
     "crumbs": [
       "Notes"
     ]
+  },
+  {
+    "objectID": "syllabus/CMPE2700.Syllabus.1261.2.html",
+    "href": "syllabus/CMPE2700.Syllabus.1261.2.html",
+    "title": "CMPE27000 Syllabus",
+    "section": "",
+    "text": "Semester\nSection\nInstructor\nContact\nOffice Hours\n\n\n\n\nWinter 2024\nA03\nAJ Armstrong\naja@nait.ca\nTBA"
+  },
+  {
+    "objectID": "syllabus/CMPE2700.Syllabus.1261.2.html#instructors",
+    "href": "syllabus/CMPE2700.Syllabus.1261.2.html#instructors",
+    "title": "CMPE27000 Syllabus",
+    "section": "",
+    "text": "Semester\nSection\nInstructor\nContact\nOffice Hours\n\n\n\n\nWinter 2024\nA03\nAJ Armstrong\naja@nait.ca\nTBA"
+  },
+  {
+    "objectID": "syllabus/CMPE2700.Syllabus.1261.2.html#instruction",
+    "href": "syllabus/CMPE2700.Syllabus.1261.2.html#instruction",
+    "title": "CMPE27000 Syllabus",
+    "section": "Instruction",
+    "text": "Instruction\nThis is a course building on the electronics theory you learned in earlier courses with an interest in applying it to real circuits in typical applications. In particular, we will focus on using data sheets to investigate components and how to design a circuit to properly and effectively use particular techniques and components. An additional focus will be proper use of bread-boarding and bench test equipment in the design and evaluation of circuits. A later unit will explore Computer-Aided Design and Manufacture (CAD/CAM) to lay out and prepare a printed circuit board (PCB) for production.\nMuch of your work will be self-driven. While your instructor will introduce topics and new theory, you will be expected to do reading and research, testing your understanding with self-assessment exercises. Most class time will be spent working on the practical exercise, with your instructor assisting you in practicing, developing, and assessing your skills."
+  },
+  {
+    "objectID": "syllabus/CMPE2700.Syllabus.1261.2.html#evaluation",
+    "href": "syllabus/CMPE2700.Syllabus.1261.2.html#evaluation",
+    "title": "CMPE27000 Syllabus",
+    "section": "Evaluation",
+    "text": "Evaluation\nAs it is a course focusing on practical skills, evaluation in CMPE2150 will be via practical exercises (Labs and Projects) which will typically have a design component followed by implementation or simulation of a design with measurement and testing of the finished product.\nMarks will be assigned according to the following category weightings. Unless otherwise specified, assignments in a given category will have equal weight.\n\n\n\n\n\n\n\n\nCategory\nWeight\nNotes\n\n\n\n\nSelf-Assessment Activities (SAs)\n10%\nGenerally performed on the student’s own time at the beginning of each topic. Typically marked automatically.\n\n\nLaboratory Exercises (Labs)\n20%\nOne per topic. Checked-off in class by your instructor.\n\n\nElectronics Projects (Projects)\n45%\nOne per major unit. Checked off in-class by your instructor on a scheduled day. NB: You must complete all projects successfully to pass the course.\n\n\nPCB Design Project (PCB)\n25%\nA major project with several steps designing a PCB. Submitted to your instructor for grading. NB: All components of this project must be completed successfully to pass the course."
+  },
+  {
+    "objectID": "syllabus/CMPE2700.Syllabus.1261.2.html#equipment",
+    "href": "syllabus/CMPE2700.Syllabus.1261.2.html#equipment",
+    "title": "CMPE27000 Syllabus",
+    "section": "Equipment",
+    "text": "Equipment\nBecause of the nature of this course, we will use elements from nearly all of the kits that you have purchased for the program. In particular, you will be expected to have all of the following, which are available in the NAIT bookstore. You should already have most of them from your first year studies. Items labelled “Home” do not need to be brought to the lab, but you may do so:\n\n\n\n\n\n\n\n\nETC Component Kit\n\n\nCNT Year 2 Kit\n\n\n\n\nCNT Year 1 Kit\n\n\nApproved Multimeter (Home)\n\n\n\n\nCNT Electronics Bench Equipment Kit (Home)\n\n\nDual Breadboard\n\n\n\n\nCNT Electronics DC Power Kit (Home)\n\n\nCSA-Rated Safety Glasses\n\n\n\n\nCNT 9S12XDP512 Micro Kit (Later in Course)\n\n\nApproved Calculator"
+  },
+  {
+    "objectID": "syllabus/CMPE2700.Syllabus.1261.2.html#schedule",
+    "href": "syllabus/CMPE2700.Syllabus.1261.2.html#schedule",
+    "title": "CMPE27000 Syllabus",
+    "section": "Schedule",
+    "text": "Schedule\nThe following schedule is proposed. As always, this will be subject to change to fit operational realities. Changes to the schedule will be announced in class and on course channels as soon as known.\n\n\n\n\n\n\n\n\nWeek\nTopic\nAssignments/Notes\n\n\n\n\n1\nIntroduction\nIO Configuration\nLose one day to Labour Day\n\n\n2\nSemiconductor Biasing\nLab 1: Bus Communication\n\n\n3\nCircuit Isolation\nThermal Management\nLab 2: Circuit Isolation\n\n\n4\nRelays and SSRs\nProject 1: Semiconductor Interfacing\n\n\n5\nAC Power Controllers\nLose one day to NDTR\n\n\n6\nSCRs and Triacs\nLab 3: AC Controllers\n\n\n7\nDemonstration and Analysis: TRIAC Full-Power Fader\nLab 4: SCR Circuits\n\n\n8\nActuators\nProject 2: TRIAC Fader\n\n\n9\nPermanent Magnet DC Motors\nLab 5: Solenoids and PMDC Motors\n\n\n10\nServo Motors\nLab 6: Servo Control\nLose one day to Fall break\n\n\n11\nSteppers\nFeedback Motor Control\nLab 7: Stepper Control\nLose two days to Fall break\n\n\n12\nPCB Schematic Capture\nProject 3: Feedback Motor Control\n\n\n13\nPCB Layout Fundamentals\nPCB Project 1\n\n\n14\nPCB Layout Tips and Techniques\nPCB Project 2\n\n\n15\nPCB Manifests and Manufacturing Files\nPCB Project 3"
+  },
+  {
+    "objectID": "syllabus/CMPE2700.Syllabus.1261.2.html#policies",
+    "href": "syllabus/CMPE2700.Syllabus.1261.2.html#policies",
+    "title": "CMPE27000 Syllabus",
+    "section": "Policies",
+    "text": "Policies\n\nLabs are no longer available for credit after the due date for the following Lab unless an extension is given by the instructor.\nProjects that are completed after the due date will receive a marks penalty of 20% per class period late unless an extension is given by the instructor.\nSafety glasses must be worn at all times in the Lab if anyone is using bench equipment.\nPromptness and preparation lead to success. Attendance will be monitored."
   }
 ]
