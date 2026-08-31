@@ -1,0 +1,103 @@
+---
+title: "Introduction"
+author: "AJ Armstrong"
+format: 
+  revealjs:
+    theme: [simple,custom.scss]
+    css: styles.css
+    logo: images/nait.png
+    embed-resources: true
+    editor: visual
+---
+
+##  {.center}
+
+::: {style="text-align: center;"}
+### CMPE2700 Communications and Networking
+
+Instructor: AJ Armstrong (aja\@nait.ca)
+
+Lab: WC204
+
+|      A01      |      A02      |
+|:-------------:|:-------------:|
+| Tue 1400-1550 | Mon 0800-0950 |
+| Thu 1000-1150 | Thu 0800-0950 |
+:::
+
+# Classroom Interaction and Safety
+
+# Course Outline
+
+## Course Description
+
+Devices in a computer based system need to communicate efficiently and accurately. Participants will implement and troubleshoot communications between a variety of devices, using several different protocols. Participants will explore principles of data communication using serial connections and TCP/IP networking. This course includes Internet of Things (IoT) / Industrial Internet of Things (IIoT) communication.
+
+## Learning Outcomes
+
+1.  Apply fundamental principles of data communications
+
+2.  Implement and test inter-device communication over a serial connection
+
+3.  Construct and analyze communication networks
+
+## Student Evaluation
+
+| Activity    | Mark Weight |
+|-------------|-------------|
+| Assignments | 10%         |
+| Labs        | 40%         |
+| Projects    | 50%         |
+
+NB: **All** Projects must be completed in order to receive a passing grade. A weighted average of 50% is the passing grade.
+
+## Equipment and Supplies
+
+All required equipment for the course is in one of the kits you have already purchased for previous courses. Note, in particular that you will require your **Year 2 Kit** and the **STM32G031K8 Nucleo** board (or equivalent STM32 micro platform).
+
+## CNT Student Responsibility
+
+It is expected that students will be responsible citizens of the Institute by following the Student Rights and Responsibilities Policy(SR 1.0). As such, each student will assist in the preservation of Institute property, and assume responsibility for their education by staying informed of and abiding by academic requirements and policies; demonstrating respect toward others; and meet expectations concerning attendance, assignments, deadlines, and appointments.
+
+## NAIT Student Rights {.smaller}
+
+AT NAIT students have rights and responsibilities. As student you have the right to:
+
+- Learn in an environment that is respectful, inclusive, and free from discrimination or harassment.
+
+- Feel safe and treated with dignity in classrooms, hallways, labs, online spaces, and anywhere connected to NAIT.
+
+- Hold different beliefs, opinions, and identities, as long as exercising those rights does not interfere with the rights of others.
+
+- Raise concerns and ask for support if something makes you uncomfortable, unsafe,or disrespected.
+
+::: {.notes}
+Mention the new *Office of Student Conduct and Accountability (OSCA)* and a video on "NAIT Student Rights and Responsibilities" available on website.
+:::
+
+## NAIT Student Responsibilities {.smaller}
+
+In this class and across NAIT, students are expected to:
+
+ - Treat others with respect, both in person and online.
+ 
+ - Not behave in a way that is discriminatory, harassing, or harmful, even if it is framed as a joke or meme.
+
+ - Be mindful of how comments or behaviours may land for others, even if harm was not intended.
+
+ - Follow instructions and expectations set by instructors and NAIT staff.
+ 
+ - Ensure your behaviour does not interfere with the learning or wellbeing of others.
+
+## Equity and Inclusion
+
+NAIT is committed to advancing equity and to actively and intentionally creating learning environments that promote a sense of belonging and dignity that ensure all people are safe, respected and valued. Acknowledging that every member of the NAIT community has a role in and responsibility to this work, NAIT provides the resources and support necessary for programs, departments and individuals to champion equity, diversity and inclusion and address barriers in meaningful ways.
+
+## Territorial Announcement
+
+At NAIT, we honour and acknowledge that the land on which we learn, work and live is Treaty Six territory. We seek to learn from history and the lessons that have come before us, and to draw on the wisdom of the First Peoples in Canada. Only through learning can we move forward in truth and reconciliation, and to a better future together.
+
+# Syllabus
+::: {.notes}
+Review PDF Course Syllabus and proposed schedule, assignments.
+:::

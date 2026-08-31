@@ -6,7 +6,8 @@ format:
     theme: [simple,custom.scss]
     css: styles.css
     logo: images/nait.png
-editor: visual
+    embed-resources: true
+    editor: visual
 ---
 
 ##  {.center}
