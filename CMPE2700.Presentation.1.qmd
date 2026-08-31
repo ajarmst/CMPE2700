@@ -1,0 +1,27 @@
+---
+title: "Introduction"
+author: "AJ Armstrong"
+format: 
+  revealjs:
+    theme: [simple,custom.scss]
+    css: styles.css
+    logo: images/nait.png
+editor: visual
+---
+
+##  {.center}
+
+::: {style="text-align: center;"}
+### CMPE2700 Communications and Networking
+
+Instructor: AJ Armstrong (aja\@nait.ca)
+
+Lab: WC204
+
+|      A01      |      A02      |
+|:-------------:|:-------------:|
+| Tue 1400-1550 | Mon 0800-0950 |
+| Thu 1000-1150 | Thu 0800-0950 |
+:::
+
+## 
