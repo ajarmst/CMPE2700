@@ -1,0 +1,127 @@
+---
+title: "Data Communication Fundamentals"
+author: "AJ Armstrong"
+format: 
+  revealjs:
+    theme: [simple,custom.scss]
+    css: styles.css
+    logo: images/nait.png
+    footer: "CMPE2700 Communications and Networking"
+    embed-resources: true
+    editor: visual
+---
+
+## What is Data Communication?
+
+- Information
+- Data
+- Communication
+
+## Examples
+
+:::::: {.columns}
+::: {.column width="33%"}
+![](images/beacon.jpeg){fig-alt="Gondor calls for aid." width="100%"}
+:::
+
+::: {.column width="33%"}
+![](images/semaphore.jpeg){fig-alt="Signalperson communicating between ships using semaphor." width="100%"}
+:::
+
+::: {.column width="33%"}
+![](images/morse.jpeg){fig-alt="A Morse key set up with a radio transmitter." width="100%"}
+:::
+::::::
+
+## Encoding
+
+:::::: {.columns}
+::: {.column width="33%"} 
+
+![](images/shannon.jpg){fig-alt="Claude Shannon (1916 - 2001)" width="77%"}
+
+Claude Shannon (1916 - 2001)
+:::
+
+::: {.column width="33%"}
+
+![](images/nyquist.jpg){fig-alt="Harry Nyquist (1889 - 1976)" width="100%"} Harry Nyquist (1889 - 1976)
+:::
+::::::
+
+::: {.notes}
+- Bits as fundamental units of encoding information (Shannon, Nyquist). The amount of bandwidth (distinct signals) will always be finite, and thus finite discrete signals, and thus integers. Binary is an efficient way to manage that.
+
+- Bits, bytes and nibbles
+
+- Encoding rules ($2^n$ encodings for n bits)
+:::
+
+## Information Type and Encoding
+
+![](images/ascii.svg){fig-alt="Table of ASCII encodings." width="100%"}
+
+American Standard Code for Information Interchange
+
+::: {.notes}
+- Discuss various encodings:
+  - Integers
+  - Floating Point
+  - Playing Cards
+  - English Text
+- EBCDIC
+- ASCII (7-bit)
+- Second Code Page (8-bit ASCII)
+- Unicode
+
+Conclude by looking at a more complex piece of data: real-time sensor information from several sensors: how might we encode it? (1) Start with how many fields, (2) How many discrete states per field. What order?
+:::
+
+## Transmission Media
+
+:::::: {.columns}
+
+::: {.column width="33%"}
+![](images/ponyexpress.jpg){fig-alt="The Pony Express" width="100%"}
+:::
+
+::: {.column width="33%"}
+![](images/wire.jpeg){fig-alt="Stranded wire." width="100%"}
+:::
+
+::: {.column width="33%"}
+![](images/radio.jpeg){fig-alt="Radio Antenna." width="100%"}
+:::
+
+::::::
+
+::: {.notes}
+- Signals frequently propagate through a medium. The nature of that medium affects how we transmit through it.
+- Concept of a "symbol" - The minimal state or event that has informational content. The bit isn't a 'symbol', but a signal level held for a particular length of time can mean 1 or 0, and thus represent a bit. However, consider a system that has more than two states: Now one "symbol" may represent several bits (as there are more than two distinct symbols). Baud = "symbols per second". In cases where you only have two states, baud means "bits per second".
+- Concept of "packet" or "datagram" - A complete piece of information, including the underlying data, how it is to be interpreted and organized. A "protocol" is largely rules around the composition, transmission, and assembly and interpretation of the complete message as some set of packets that can be transmitted---in a well designed protocol---efficiently, reliably, and accurately.
+- Example: View Source on an Email. See all the protocol headers.
+:::
+
+## Protocols
+
+![](images/packet.webp){fig-alt="TCP/IP Packet" width="75%"}
+
+::: {.notes}
+Walk through the idea of fields in a packet (TCP/IP in this case).
+:::
+
+## Serial vs Parallel
+
+![](images/serialparallel.svg){fig-alt="TCP/IP Packet" width="100%"}
+
+::: {.notes}
+Walk through advantages and disadvantages. Primarily parallel tends to win over very short distances when we want to tightly integrate two devices across a bus. For distances more than a few feet, serial's simplicity and material cheapness generally wins, especially since modern signalling techniques and media allow so much speed.
+:::
+
+## Data Communication Devices
+
+![](images/dtedce.jpg){fig-alt="TCP/IP Packet" width="80%"}
+
+::: {.notes}
+This is a bit old-fashioned (it represents the way I communicated with my university's mainframe from home in the mid-Eighties). However, conceptually, it is useful: "DTE" is a communication end-point, typically built into a computer, that presents (and receives!) data and control signals to/from a "DCE", which is a specialized piece of equipment for translating these signals to appropriate signals and formatting for a particular transmission media---effectively functioning as a translator from the "logical" presentation of information at the DTE to the "physical" representation suitable for transmission on whatever medium you are using. For example, the UART on our Microcontrollers can be thought of as a DTE interface. We will connect that to a specialized transceiver that can handle the electrical and timing requirements of the RS-485 protocol. One reason we distinguish the functions is it allows us to use the same DTE design to connect to different DCEs depending on our communication medium and protocol. By analogy, we can use our STM32's UART to do both RS-232 or RS-485 by changing what transceiver we use.
+:::
