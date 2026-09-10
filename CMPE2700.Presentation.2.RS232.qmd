@@ -11,113 +11,137 @@ format:
     editor: visual
 ---
 
-## What is Data Communication?
+## The RS-232 Standard
 
-- Information
-- Data
-- Communication
+Introduced in 1960 as *Recommended Standard* number 232. (Now, officially, it is the *TIA-232-F* standard.)
 
-## Examples
+:::::: {.columns}
 
-:::::: columns
-::: {.column width="33%"}
-![](images/beacon.jpeg){fig-alt="Gondor calls for aid." width="100%"}
+::: {.column width="40%"} 
+
+![](images/rs232standard.webp){fig-alt="The RS-232 Standard." width="100%"}
+
 :::
 
-::: {.column width="33%"}
-![](images/semaphore.jpeg){fig-alt="Signalperson communicating between ships using semaphor." width="100%"}
+::: {.column width="60%" style="font-size: 0.80em; line-height: 1.2;"}
+
+ - Defines electrical characteristics, timing, and meaning of signals. 
+ - Cable connections and pin-outs
+ - Widely used in serial communication and for computer serial communication ports.
+ - Sometimes called a *Layer 1* (Physical) protocol.
+
 :::
 
-::: {.column width="33%"}
-![](images/morse.jpeg){fig-alt="A Morse key set up with a radio transmitter." width="100%"}
-:::
 ::::::
 
-## Encoding
+::: {.notes}
+ - Original intent was serial transmission of data to external communication devices.
+ - Became the standard for short-range serial byte-wise communication
+ - Includes standard communication between a "terminal" and a "communication equipment" (modem, transceiver)
+ - Now generally used for short-range serial communication between computers/micros and external devices or even users.
+ 
+:::
+
+## Physical Protocol (Symbols)
+
+ - Mark (1): a line voltage of between $-3v$ and $-15v$
+ - Space (0): a line voltage of between $+3v$ and $+15v$
+ 
+::: {.notes}
+
+ - Note that this is a bipolar signal (zero, in fact the whole region between $-3v$ and $+3v$, is not a valid symbol).
+ - The voltage ranges are so wide to accommodate a range of power availability and needs ($\pm6v$ and $\pm9v$ are common).
+ - jkjf
+ 
+:::
+
+## Physical Protocol (Control Signals) {.smaller}
+
+The RS-232 protocol defines not only both asyncronous and syncronous protocols, but a large number of control signals usually tied to additional lines.  In general, you will probably only use the ones the DE-9 connector breaks out:
 
 ::::: columns
-::: {.column width="33%"}
-![](images/shannon.jpg){fig-alt="Claude Shannon (1916 - 2001)" width="77%"}
 
-Claude Shannon (1916 - 2001)
+::: {.column width="50%"}
+ - RxD (Receive Data)
+ - TxD (Transmit Data)
+ - SG/GND (Signal Ground)
+ - RTS (Request to Send)
+ - CTS (Clear to Send)
 :::
 
-::: {.column width="33%"}
-![](images/nyquist.jpg){fig-alt="Harry Nyquist (1889 - 1976)" width="100%"} Harry Nyquist (1889 - 1976)
-:::
-:::::
-
-::: notes
-- Bits as fundamental units of encoding information (Shannon, Nyquist). The amount of bandwidth (distinct signals) will always be finite, and thus finite discrete signals, and thus integers. Binary is an efficient way to manage that.
-
-- Bits, bytes and nibbles
-
-- Encoding rules ($2^n$ encodings for n bits)
+::: {.column width="50%"}
+ - DCD (Data Carrier Detect)
+ - DTR (Data Terminal Ready)
+ - DSR (Data Set Ready)
+ - RI (Ring Indicator)
 :::
 
-## Information Type and Encoding
-
-![](images/ascii.svg){fig-alt="Table of ASCII encodings." width="100%"}
-
-American Standard Code for Information Interchange
-
-::: notes
-- Discuss various encodings:
-  - Integers
-  - Floating Point
-  - Playing Cards
-  - English Text
-- EBCDIC
-- ASCII (7-bit)
-- Second Code Page (8-bit ASCII)
-- Unicode
-
-Conclude by looking at a more complex piece of data: real-time sensor information from several sensors: how might we encode it? (1) Start with how many fields, (2) How many discrete states per field. What order?
-:::
-
-## Transmission Media
-
-:::::: columns
-::: {.column width="33%"}
-![](images/ponyexpress.jpg){fig-alt="The Pony Express" width="100%"}
-:::
-
-::: {.column width="33%"}
-![](images/wire.jpeg){fig-alt="Stranded wire." width="100%"}
-:::
-
-::: {.column width="33%"}
-![](images/radio.jpeg){fig-alt="Radio Antenna." width="100%"}
-:::
 ::::::
 
-::: notes
-- Signals frequently propagate through a medium. The nature of that medium affects how we transmit through it.
-- Concept of a "symbol" - The minimal state or event that has informational content. The bit isn't a 'symbol', but a signal level held for a particular length of time can mean 1 or 0, and thus represent a bit. However, consider a system that has more than two states: Now one "symbol" may represent several bits (as there are more than two distinct symbols). Baud = "symbols per second". In cases where you only have two states, baud means "bits per second".
-- Concept of "packet" or "datagram" - A complete piece of information, including the underlying data, how it is to be interpreted and organized. A "protocol" is largely rules around the composition, transmission, and assembly and interpretation of the complete message as some set of packets that can be transmitted---in a well designed protocol---efficiently, reliably, and accurately.
-- Example: View Source on an Email. See all the protocol headers.
+## Physical Protocol (DB-25 Connector)
+
+![](images/db25.jpeg){fig-alt="DB25 Connector" width="100%"}
+
+## Physical Protocol (DE-9 Connector)
+
+:::::: {.columns}
+
+::: {.column}
+
+![](images/db9m.png){fig-alt="DE-9 Male Connector" width="100%"}
 :::
 
-## Protocols
+::: {.column}
 
-![](images/packet.webp){fig-alt="TCP/IP Packet" width="75%"}
+![](images/db9f.png){fig-alt="DE-9 Male Connector" width="100%"}
 
-::: notes
-Walk through the idea of fields in a packet (TCP/IP in this case).
 :::
 
-## Serial vs Parallel
+::::::
 
-![](images/serialparallel.svg){fig-alt="TCP/IP Packet" width="100%"}
+## Baud Rate
 
-::: notes
-Walk through advantages and disadvantages. Primarily parallel tends to win over very short distances when we want to tightly integrate two devices across a bus. For distances more than a few feet, serial's simplicity and material cheapness generally wins, especially since modern signalling techniques and media allow so much speed.
+ - Because we are using the asynchronous RS-232 protocol, the two endpoints of the communication must agree on a rate for sending symbols. The rate is measured in BAUD (symbols per second).
+ - There are standard Baud rates that are typically used, including 9600, 19200, 38400, 57600, 115200.
+
+## UART
+
+The UART (*Universal Asynchronous Receiver/Transmitter*, often part of a USART) is the typical interface of a microcontroller or microprocessor to a serial port.
+
+![](images/uartblock.webp){fig-alt="Basic UART Architecture" width="100%"}
+
+::: {.notes}
+
+The UART operates using the common mark and space symbols of the system: typically TTL logic (space = $0v$, mark = $5v$ or $3.3v$).
+
 :::
 
-## Data Communication Devices
+## UART Framing
 
-![](images/dtedce.jpg){fig-alt="TCP/IP Packet" width="80%"}
+The UART provides the data framing protocol (the order and meaning of bits) for most transmission via RS-232. Note that these are TTL levels, not the inverted polar symbols of RS-232.
 
-::: notes
-This is a bit old-fashioned (it represents the way I communicated with my university's mainframe from home in the mid-Eighties). However, conceptually, it is useful: "DTE" is a communication end-point, typically built into a computer, that presents (and receives!) data and control signals to/from a "DCE", which is a specialized piece of equipment for translating these signals to appropriate signals and formatting for a particular transmission media---effectively functioning as a translator from the "logical" presentation of information at the DTE to the "physical" representation suitable for transmission on whatever medium you are using. For example, the UART on our Microcontrollers can be thought of as a DTE interface. We will connect that to a specialized transceiver that can handle the electrical and timing requirements of the RS-485 protocol. One reason we distinguish the functions is it allows us to use the same DTE design to connect to different DCEs depending on our communication medium and protocol. By analogy, we can use our STM32's UART to do both RS-232 or RS-485 by changing what transceiver we use.
-:::
+![](images/uartframe.webp){fig-alt="The Asynchronous RS-232 Frame Format" width="100%"}
+
+
+## UART Frame Formats {.smaller}
+
+UART formats always have one start bit, and may have 7 or 8 bits per "byte"; even, odd, or no parity bit; and 1 or 2 stop bits.
+
+ - A string matching the regex `^[78][ENO][12]` is a valid frame format
+ - The first character (`7` or `8`) means how many bits in a "byte" of data
+ - The second (`E`, `N`, or `O`) is even, odd, or no parity.
+ - The final (`1` or `2`) indicates the number of stop bits.
+ - So 7E1 would mean 1 start bit (always), 7 data bits, 1 even parity bit, and 1 stop bit for a total of 10 symbols transmitted for each 7 bit "byte".
+
+## Endianness
+
+ - A "big-endian" protocol sends the most significant value first, while "little-endian" send the least.
+ - The STM32 wire protocol is *little-endian* w.r.t bits---the LSB is sent first and the MSB is sent last.  This means that the byte will appear to be in "reverse order" on an oscilloscope trace.
+ - Most byte-level network protocols are *big-endian*---if you sent, for example, a four byte int, you would normally sent the most significant of the four bytes first.
+
+## RS-232 (Asynchronous) Frame Format
+
+The UART frames are then sent to a transceiver at the DCE end 
+
+![](images/rs232frame.webp){fig-alt="The Asynchronous RS-232 Frame Format" width="100%"}
+
