@@ -116,7 +116,7 @@ Walk through advantages and disadvantages. Primarily parallel tends to win over 
 
 ## Data Communication Devices
 
-![](images/dtedce.jpg){fig-alt="TCP/IP Packet" width="80%"}
+![](images/dtedce.gif){fig-alt="TCP/IP Packet" width="80%"}
 
 ::: notes
 This is a bit old-fashioned (it represents the way I communicated with my university's mainframe from home in the mid-Eighties). However, conceptually, it is useful: "DTE" is a communication end-point, typically built into a computer, that presents (and receives!) data and control signals to/from a "DCE", which is a specialized piece of equipment for translating these signals to appropriate signals and formatting for a particular transmission media---effectively functioning as a translator from the "logical" presentation of information at the DTE to the "physical" representation suitable for transmission on whatever medium you are using. For example, the UART on our Microcontrollers can be thought of as a DTE interface. We will connect that to a specialized transceiver that can handle the electrical and timing requirements of the RS-485 protocol. One reason we distinguish the functions is it allows us to use the same DTE design to connect to different DCEs depending on our communication medium and protocol. By analogy, we can use our STM32's USART to do both RS-232 or RS-485 by changing what transceiver we use.
@@ -128,21 +128,17 @@ The jargon below is commonly used in data communications, and you should familia
 
 ::::: columns
 ::: {.column width="50%"}
- - protocol
- - mark/space
- - (k)bps/baud/cps
- - baseband/broadband
+- protocol
+- mark/space
+- (k)bps/baud/cps
+- baseband/broadband
+- DTE/DCE (terminal, communications)
 :::
 
 ::: {.column width="50%"}
- - unbalanced/balanced transmission
- - simplex/half-duplex/duplex
- - multiplexing (time,space,frequency)
- - parity, checksum
- - DTE/DCE (terminal, communications)
+- unbalanced/balanced transmission
+- simplex/half-duplex/duplex
+- multiplexing (time,space,frequency)
+- parity, checksum
 :::
-::::::
-
-## Data (Terminal/Communication) Equipment
-
-![](images/dtedce.gif){fig-alt="DTE<->DCE<=>DCE<->DTE" width="100%"}
+:::::

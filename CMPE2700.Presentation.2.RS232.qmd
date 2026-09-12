@@ -11,109 +11,16 @@ format:
     editor: visual
 ---
 
-## The RS-232 Standard
+# UART Signalling
 
-Introduced in 1960 as *Recommended Standard* number 232. (Now, officially, it is the *TIA-232-F* standard.)
-
-:::::: {.columns}
-
-::: {.column width="40%"} 
-
-![](images/rs232standard.webp){fig-alt="The RS-232 Standard." width="100%"}
-
-:::
-
-::: {.column width="60%" style="font-size: 0.80em; line-height: 1.2;"}
-
- - Defines electrical characteristics, timing, and meaning of signals. 
- - Cable connections and pin-outs
- - Widely used in serial communication and for computer serial communication ports.
- - Sometimes called a *Layer 1* (Physical) protocol.
-
-:::
-
-::::::
-
-::: {.notes}
- - Original intent was serial transmission of data to external communication devices.
- - Became the standard for short-range serial byte-wise communication
- - Includes standard communication between a "terminal" and a "communication equipment" (modem, transceiver)
- - Now generally used for short-range serial communication between computers/micros and external devices or even users.
- 
-:::
-
-## Physical Protocol (Symbols)
-
- - Mark (1): a line voltage of between $-3v$ and $-15v$
- - Space (0): a line voltage of between $+3v$ and $+15v$
- 
-::: {.notes}
-
- - Note that this is a bipolar signal (zero, in fact the whole region between $-3v$ and $+3v$, is not a valid symbol).
- - The voltage ranges are so wide to accommodate a range of power availability and needs ($\pm6v$ and $\pm9v$ are common).
- - jkjf
- 
-:::
-
-## Physical Protocol (Control Signals) {.smaller}
-
-The RS-232 protocol defines not only both asyncronous and syncronous protocols, but a large number of control signals usually tied to additional lines.  In general, you will probably only use the ones the DE-9 connector breaks out:
-
-::::: columns
-
-::: {.column width="50%"}
- - RxD (Receive Data)
- - TxD (Transmit Data)
- - SG/GND (Signal Ground)
- - RTS (Request to Send)
- - CTS (Clear to Send)
-:::
-
-::: {.column width="50%"}
- - DCD (Data Carrier Detect)
- - DTR (Data Terminal Ready)
- - DSR (Data Set Ready)
- - RI (Ring Indicator)
-:::
-
-::::::
-
-## Physical Protocol (DB-25 Connector)
-
-![](images/db25.jpeg){fig-alt="DB25 Connector" width="100%"}
-
-## Physical Protocol (DE-9 Connector)
-
-:::::: {.columns}
-
-::: {.column}
-
-![](images/db9m.png){fig-alt="DE-9 Male Connector" width="100%"}
-:::
-
-::: {.column}
-
-![](images/db9f.png){fig-alt="DE-9 Male Connector" width="100%"}
-
-:::
-
-::::::
-
-## Baud Rate
-
- - Because we are using the asynchronous RS-232 protocol, the two endpoints of the communication must agree on a rate for sending symbols. The rate is measured in BAUD (symbols per second).
- - There are standard Baud rates that are typically used, including 9600, 19200, 38400, 57600, 115200.
-
-## UART
+## UART "Protocol"
 
 The UART (*Universal Asynchronous Receiver/Transmitter*, often part of a USART) is the typical interface of a microcontroller or microprocessor to a serial port.
 
 ![](images/uartblock.webp){fig-alt="Basic UART Architecture" width="100%"}
 
-::: {.notes}
-
+::: notes
 The UART operates using the common mark and space symbols of the system: typically TTL logic (space = $0v$, mark = $5v$ or $3.3v$).
-
 :::
 
 ## UART Framing
@@ -122,26 +29,165 @@ The UART provides the data framing protocol (the order and meaning of bits) for 
 
 ![](images/uartframe.webp){fig-alt="The Asynchronous RS-232 Frame Format" width="100%"}
 
+::: notes
+One thing to note here: framing overhead. In this particular frame, it required 11 symbols to transmit 7 bits. That means that in this case an 11 baud connection could only really transmit 7 bits of data in a second. This is an efficiency of 7/11 or 64%. (i.e. only about 2/3s of the bandwidth is being used for sending data. The rest is being used for managing the sending of that data. This is incredibly normal, and overhead of this or more complicated protocols is always part of the communications environment.
+:::
 
 ## UART Frame Formats {.smaller}
 
 UART formats always have one start bit, and may have 7 or 8 bits per "byte"; even, odd, or no parity bit; and 1 or 2 stop bits.
 
- - A string matching the regex `^[78][ENO][12]` is a valid frame format
- - The first character (`7` or `8`) means how many bits in a "byte" of data
- - The second (`E`, `N`, or `O`) is even, odd, or no parity.
- - The final (`1` or `2`) indicates the number of stop bits.
- - So 7E1 would mean 1 start bit (always), 7 data bits, 1 even parity bit, and 1 stop bit for a total of 10 symbols transmitted for each 7 bit "byte".
+- A string matching the regex `^[78][ENO][12]` is a valid frame format
+- The first character (`7` or `8`) means how many bits in a "byte" of data
+- The second (`E`, `N`, or `O`) is even, odd, or no parity.
+- The final (`1` or `2`) indicates the number of stop bits.
+- So 7E1 would mean 1 start bit (always), 7 data bits, 1 even parity bit, and 1 stop bit for a total of 10 symbols transmitted for each 7 bit "byte".
+
+::: notes
+- Basic format (typical):
+
+  - Exactly 1 *Start* bit (Space)
+
+  - 7 or 8 bits of data (**in LSB-first—Little Endian—Order**)
+
+  - 0 or 1 bits of parity (which may be even, odd or none). (We shan't talk about mark or space parity).
+
+  - 1 or 2 *Stop* bits (Mark)
+
+  - The line idles at Mark (the same as Stop). That way all frames start with a Mark-\>Space transition.
+:::
 
 ## Endianness
 
- - A "big-endian" protocol sends the most significant value first, while "little-endian" send the least.
- - The STM32 wire protocol is *little-endian* w.r.t bits---the LSB is sent first and the MSB is sent last.  This means that the byte will appear to be in "reverse order" on an oscilloscope trace.
- - Most byte-level network protocols are *big-endian*---if you sent, for example, a four byte int, you would normally sent the most significant of the four bytes first.
+- A "big-endian" protocol sends the most significant value first, while "little-endian" send the least.
+- The STM32 wire protocol is *little-endian* w.r.t bits---the LSB is sent first and the MSB is sent last. This means that the byte will appear to be in "reverse order" on an oscilloscope trace.
+- Most byte-level network protocols are *big-endian*---if you sent, for example, a four byte int, you would normally sent the most significant of the four bytes first.
 
-## RS-232 (Asynchronous) Frame Format
+::: notes
+Basically says it on the slide. Any time you are sending a collection of values (multiple bits, multiple bytes), both ends of the communication have to agree on what order those sets are coming in. The UART protocol specifies that, when sending a 7 or 8 bit "byte", it will be sent **least-significant bit first**.
+:::
 
-The UART frames are then sent to a transceiver at the DCE end 
+## Asynchronous Frame Format
+
+The UART frames are then sent to a transceiver at the DCE end
 
 ![](images/rs232frame.webp){fig-alt="The Asynchronous RS-232 Frame Format" width="100%"}
 
+::: notes
+The transceiver's duty is to convert the UART TTL symbols to appropriate electrical symbols for the proper RS-232 line protocol—where the UART Space ($0v$) is converted to a valid RS-232 Space (say $+9v$) and a valid UART Mark (say $5v$) is converted to valid RS-232 Mark (say $-9v$).
+
+It is most obvious in the wave form in that UART is polar (all voltages are zero or greater) and RS-232 is bipolar (voltages are either positive or negative) and that Mark is a *higher* voltage in UART and a *lower* voltage in RS-232.
+:::
+
+## Baud Rate
+
+- Because we are using an asynchronous protocol, the two endpoints of the communication must agree on a rate for sending symbols. The rate is measured in BAUD (symbols per second).
+- There are standard Baud rates that are typically used, including 9600, 19200, 38400, 57600, 115200.
+
+::: notes
+Microcontrollers and other computing devices tend to have access to accurate clocks, which is what permits asynchronous communication to work: Once the two endpoints have negotiated or established the start of a single frame (usually by a transition from an idle that lasts at least one frame length to a start bit), the internal clocks of the two end-points are accurate enough to keep synchronization without needing a shared clock (synchronous) source.
+:::
+
+## The RS-232 Standard
+
+Introduced in 1960 as *Recommended Standard* number 232. (Now, officially, it is the *TIA-232-F* standard.)
+
+::::: columns
+::: {.column width="40%"}
+![](images/rs232standard.webp){fig-alt="The RS-232 Standard." width="100%"}
+:::
+
+::: {.column width="60%" style="font-size: 0.80em; line-height: 1.2;"}
+- Defines electrical characteristics, timing, and meaning of signals.
+- Cable connections and pin-outs
+- Widely used in serial communication and for computer serial communication ports.
+- Sometimes called a *Layer 1* (Physical) protocol.
+:::
+:::::
+
+::: notes
+- Original intent was serial transmission of data to external communication devices.
+- Became the standard for short-range serial byte-wise communication
+- Includes standard communication between a "terminal" and a "communication equipment" (modem, transceiver)
+- Now generally used for short-range serial communication between computers/micros and external devices or even users.
+- The rule of thumb: rs-232 is primarily for distinct devices that are near to each other (like on the same desktop).
+:::
+
+## Physical Protocol (Symbols)
+
+- Mark (1): a line voltage of between $-3v$ and $-15v$
+- Space (0): a line voltage of between $+3v$ and $+15v$
+
+::: notes
+- Note that this is a bipolar signal (zero, in fact the whole region between $-3v$ and $+3v$, is not a valid symbol).
+- The voltage ranges are so wide to accommodate a range of power availability and needs ($\pm6v$ and $\pm9v$ are common).
+:::
+
+## Physical Protocol (Control Signals) {.smaller}
+
+The RS-232 protocol defines not only both asyncronous and syncronous protocols, but a large number of control signals usually tied to additional lines. In general, you will probably only use the ones the DE-9 connector breaks out:
+
+::::: columns
+::: {.column width="50%"}
+- RxD (Receive Data)
+- TxD (Transmit Data)
+- SG/GND (Signal Ground)
+- RTS (Request to Send)
+- CTS (Clear to Send)
+:::
+
+::: {.column width="50%"}
+- DCD (Data Carrier Detect)
+- DTR (Data Terminal Ready)
+- DSR (Data Set Ready)
+- RI (Ring Indicator)
+:::
+:::::
+
+::: notes
+Walk through the basic meanings:
+
+- RxD, TxD - Obvious, but note full duplex. Always needed
+
+- Ground - Common ground reference. Required unless it is provided elsewhere.
+
+- RTS, CTS - Basic hardware flow control. "I have a byte", "I can take that byte". Optional, but common. Allows efficient interrupt-handled comms.
+
+- DCD - A signal that basically means "I am connected." It effectively is used as a signal from DCE equipment to the terminal that it has established reliable communication with the other end. (Talk about Modem baud negotiation, maybe play audio of old-school modem handshake sequence). Not required, and not that common now that external modems aren't really a thing.
+
+- DTR - Remember that "terminal" in general means the thing trying to communicate, to send or receive the actual bytes. I.e. the computer or micro. This signal is the way the computer indicates that it is ready to communicate. Not required, and not that common now that external modems aren't really a thing.
+
+- DSR - The other side of that conversation - the communication equipment, possibly representing the other end-point, indicates that it is ready to communicate. Not required, and not that common now that external modems aren't really a thing.
+:::
+
+## Physical Protocol (DB-25 Connector)
+
+![](images/db25.jpeg){fig-alt="DB25 Connector" width="100%"}
+
+::: notes
+Holy smokes! Look at all of that.  You really, really, don't need to worry about it. I include it as a useful historical artifact.  When I first started playing with RS-232 as a high-school student in the late 1970s so I could talk to the University mainframe, this is what a typical cable looked like.  Note all the extra control signalling, additional transmission pairs, even clocking.  RS-232 is actually a much more complicated protocal than has been typically used for about four decades. It's useful to be aware that the protocol actually supports multiple duplex channels and both asyncronous and syncronous communications, but to be frank, very very few people have used anything but what is available on a DE-9 since I was old enough to drink and the Mac came out.
+
+:::
+
+## Physical Protocol (DE-9 Connector)
+
+::::: columns
+::: column
+![](images/db9m.png){fig-alt="DE-9 Male Connector" width="100%"}
+:::
+
+::: column
+![](images/db9f.png){fig-alt="DE-9 Male Connector" width="100%"}
+:::
+:::::
+
+::: notes
+
+All right, let's look at this one, because this is still live in a lot of industrial settings.  We already looked at these signals earlier, so the main thing you need to think about is mechanical:
+
+ - The male and female pin outs are (for what one hopes are obvious reasons) in mirror arrangement.  What signal is on the top left conductor is different if you're looking at the male end than the female.
+ 
+ - The metal shield is often connected to the endpoint ground, and many cables have a grounded foil sheath around the conductors to help reduce EM interference.  However, the common ground is the one transmitted on the GND pin, not the voltage at the shield.
+ 
+
+:::
