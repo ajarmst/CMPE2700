@@ -1,0 +1,75 @@
+---
+title: "RS-485"
+author: "AJ Armstrong"
+format: 
+  revealjs:
+    theme: [simple,custom.scss]
+    css: styles.css
+    logo: images/nait.png
+    footer: "CMPE2700 Communications and Networking"
+    embed-resources: true
+    editor: visual
+---
+
+# Differential Signalling
+
+## RS-232 Limitations
+
+![](images/capdelay.jpg){fig-alt="Capacitive Delay" width="100%"}
+
+::: notes
+ - Unless at very low baud rate, RS-232 communications are limited to around $15m$ without special equipment, and in practice is rarely extended more than a meter or two.
+ - Longer than that, and increasing cable capacitance delays transitions (because the capacitance must be charged or discharged to change the state) too much for stability. This is because the simple conductors used for RS-232 effectively look like a large RC pair to the transmitter, with the time constant rapidly increasing as the wire lengthens.
+ - Long cables can also easily couple to electromagnetic fields in the environment and introduce noise.
+:::
+ 
+## Transmission Lines
+ 
+ ![](images/translines.jpeg){fig-alt="CTypes of Transmission Lines" width="100%"}
+
+## Transmission Lines
+
+![](images/coax.jpg){fig-alt="Transmission Line E/M Fields" width="100%"}
+
+::: notes
+Instead of a single signalling conductor providing a voltage relative to ground, a proper transmission line provides a pair of paths that efficiently guide an electromagnetic wave to an end point.
+:::
+
+## Reflection
+
+![](images/reflection.png){fig-alt="Signal Reflection" width="100%"}
+
+::: notes
+
+:::
+
+## Termination
+
+![](images/termination.png){fig-alt="Termination with Characteristic Impedance" width="100%"}
+
+::: notes
+
+:::
+
+## Twisted Pair
+
+![](images/twistedpair.png){fig-alt="Magnetic Field Interaction and Twisted Pair" width="100%"}
+
+::: notes
+
+:::
+
+
+## Differential Signalling and Noise
+
+![](images/noisecancellation.webp){fig-alt="Noise Cancellation with Differential Signalling" width="100%"}
+
+::: notes
+
+:::
+
+# RS-485
+
+## RS-485 Signalling
+
+ - RS-485 and its sibling protocol RS-422 use differential signalling and twisted pair cables to substantially increase the typical viable communication range from a dozen or so meters to about a kilometer.
