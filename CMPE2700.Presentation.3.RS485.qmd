@@ -70,6 +70,32 @@ Instead of a single signalling conductor providing a voltage relative to ground,
 
 # RS-485
 
-## RS-485 Signalling
+## RS-422 and RS-485 Electrical Signalling
+
+![](images/rs485duplex.png){fig-alt="Duplex Rs-485" width="70%"}
+
+ - $+0.2V  \le (V_A - V_B) \le +6V$ is Space (0)
+ - $-0.2V  \ge (V_A - V_B) \ge -6V$ is Mark (1)
+
+::: notes
 
  - RS-485 and its sibling protocol RS-422 use differential signalling and twisted pair cables to substantially increase the typical viable communication range from a dozen or so meters to about a kilometer.
+ - The "level" of the signal is determined by the difference between the two signal conductors ($V_A - V_B$).   
+ - Note the need for a ground reference. Although it is not relevant in the differential signal, it ensures that the common-mode voltage remains within the limits of the local hardware.
+ - In electrically noisy environments, we will also include a grounded shield on the cable.
+ 
+:::
+
+## RS-485 Frame
+
+![](images/rs485wave.webp){fig-alt="RS-485" width="100%"}
+RS-485 typically uses the same UART frame format we are used to, but with different electrical signalling. Note that idle is no longer the same as stop.  When idle, both ends are high impedance, and both lines will idle near 0v when not being driven.
+
+## RS-485 Multidrop Networks
+
+![](images/rs485cabling.png){fig-alt="RS-485 Cabling" width="100%"}
+
+##  RS-422
+
+![](images/rs422.svg){fig-alt="RS-425" width="100%"}
+RS-422 is very similar to RS-485, but designed primarily for a multi-drop network with only one transmitter.
