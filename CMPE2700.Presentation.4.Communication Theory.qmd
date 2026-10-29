@@ -1,0 +1,115 @@
+---
+title: "Communications Theory"
+author: "AJ Armstrong"
+format: 
+  revealjs:
+    theme: [simple,custom.scss]
+    css: styles.css
+    logo: images/nait.png
+    footer: "CMPE2700 Communications and Networking"
+    embed-resources: true
+    editor: visual
+---
+
+## Foundations of Communication Theory {.smaller}
+
+:::::: columns
+::: {.column width="23%"}
+![](images/nyquist.jpg){fig-alt="Harry Nyquist (1889 - 1976)" width="100%"} 
+Harry Nyquist (1889&nbsp;-&nbsp;1976)
+:::
+
+::: {.column width="23%"}
+![](images/shannon.jpg){fig-alt="Claude Shannon (1916 - 2001)" width="77%"}
+Claude Shannon (1916&nbsp;-&nbsp;2001)
+:::
+
+::: {.column width="54%"}
+
+&nbsp;
+
+$R_b \leq 2B\log_2 M$ (*Nyquist Bit Rate Limit*)
+
+&nbsp;
+
+$f_s \gt 2B$ (*Nyquist Sampling Rate*)
+
+&nbsp;
+
+$C=B\log_2(1+S/N)$ (*Shannon Capacity*)
+
+&nbsp;
+
+:::
+::::::
+
+::: notes
+Remember these guys from earlier in the course? Nyquist and Shannon established the mathematical theory of communication which is foundational to modern data communications.
+
+Nyquist wrote *Certain Topics in Telegraph Transmission Theory* (1928), which outlined the basic limitations to the rate at which you can transmit information. He established the relationship between the low-pass *bandwidth* of a given channel (the difference between the highest frequency it can reliably transmit and 0) and the rate at which symbols (independent signals) can be transmitted. He also recognized that increasing the number of signalling levels (in effect, increasing the number of bits per symbol) increased the rate of bit transmission over the mere rate of symbol transmission ($R_b \leq 2B\log_2 M$, where $R_b$ is the rate at which bits may be transmitted in `bps`, $B$ is the bandwith in `Hz`, and $M$ is the number of distinct signal levels per symbol.) This is the absolute mathematical 'Nyquist Limit' for an ideal noiseless channel with the described bandwidth, and practical implementations will not achieve it.
+
+Later researchers including Shannon built on Nyquist's work to recognize and formalize things like the *Nyquist Sampling Rate* ($f_s \gt 2B$ -- $f_s$ in $samples/s$, $B$ still in $Hz$.) -- That you have to sample at a rate more than twice its highest frequency component in order to reconstruct a signal from discrete samples.
+
+This classical period culminated in 1948 Shannon's *A Mathematical Theory of Communication* which described the *Shannon Capacity* of a channel---the maximum capacity (in $bits/s$) for a channel of a given bandwidth ($C=B\log_2(1+S/N)$). $S/N$, the signal-to-noise ratio or SNR of the channel is simply the average signal power delivered divided by the average power of noise (non-meaningful signals) on the channel. 
+
+This was an important result: it tied the digital rate of information transmission to the physical analog properties of the medium and formalized the foundations of Information Theory---the mathematical study of representing and communicating information.
+
+NB: Most graduating CNT students should be able to follow the main arguments with some effort, even if individual derivations require closer study. The Nyquist paper does have a fair bit of Calculus and S-Domain stuff you haven't worked with in a while, but the exposition about what it means is clear. Shannon’s paper, despite some mathematical treatment of topics like entropy that are a bit arcane, is a marvel of clarity and conciseness. It is recommended both for its foundational ideas and as an excellent example of clear technical communication.
+
+:::
+
+## Sampling and Baud Rate
+
+Sampling rate must be a whole multiple of the baud rate to avoid drift.
+
+The STM32 typically defaults to 16x oversampling and averaging.
+
+The known stop/idle/start transition in between each frame allows the system to correct for drift.
+
+::: notes
+
+Technically, the STM32 uses majority vote, amongst three samples expected to be very near the center of the symbol.  The sampling rate is, by default, 16x which allows as many as 16 samples within the duration of a symbol.
+
+Because we know that each UART frame will have a stop/idle/start transition from mark to space, the system can anticipate that transition and correct for drift when it detects it. Microcontroller manuals will describe the maximum drift the hardware can correct to allow you to ascertain if your clock speed and baud rate are compatible.
+
+:::
+
+## The Limitations of Bandwidth - Channel as Filter
+
+Transmission lines have $R$, $C$, and $L$.  They're *filters* which limit bandwidth.
+
+In general, they behave as *low-pass* filters that tend to attenuate the higher frequency components of a signal.
+
+If we need a particular baud rate, we need to select or design a channel that will support it.
+
+If we characterize an ideal filter that would just allow reliable transmission of our signal, we can use that as a standard.
+
+::: notes
+But, before we do that, a reminder from last year: Fourier proved that our pretty square waves are really just clouds of sinusoids, with the sharp edges being the result of the highest frequencies.  We should also remember things like ringing, overshoot and undershoot that we saw in our transmission line labs (remember Laplace transforms?)
+:::
+
+## Fourier and Baud Rates {.smaller}
+
+:::::: columns
+::: {.column width="50%"}
+![](images/PulsesFourierAnalysis.jpeg){fig-alt="Fourier spectrum for 1 ms pulses at various frequencies" width="100%"} 
+:::
+
+::: {.column width="50%"}
+
+The spectral envelope and its zeros depend on pulse width, *not* the interval between pulses.
+
+Repetition rate changes affect the spacing of the frequency components, not the shape of the envelope.
+
+For a bit train, the zeros occur at integer multiples of the baud rate.
+
+:::
+::::::
+
+::: notes
+
+Recall that Fourier analysis allows us to very precisely characterize a signal, and exactly what its component frequencies and amplitudes are.
+
+:::
+
+
