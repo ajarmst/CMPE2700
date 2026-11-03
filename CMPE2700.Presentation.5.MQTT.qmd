@@ -1,0 +1,47 @@
+---
+title: "MQTT"
+author: "AJ Armstrong"
+format: 
+  revealjs:
+    theme: [simple,custom.scss]
+    css: styles.css
+    logo: images/nait.png
+    footer: "CMPE2700 Communications and Networking"
+    embed-resources: true
+    editor: visual
+---
+
+## Introduction
+
+![](images/MQTTSchema.jpg){fig-alt="MQTT Schema" width="100%"}
+
+::: notes
+
+:::
+
+## Store and Forward Protocol
+
+![](images/MQTTMessages.svg){fig-alt="MQTT Message Passing" width="100%"}
+
+## MQTT Topics - Wildcards
+
+![](images/mqttplusi.webp){fig-alt="MQTT Plus Wildcare" width="100%"}
+![](images/mqttpluso.webp){fig-alt="MQTT Plus Wildcare" width="70%"}
+
+## MQTT Topics - Wildcards
+
+![](images/mqttpoundi.webp){fig-alt="MQTT Plus Wildcare" width="100%"}
+![](images/mqttpoundo.webp){fig-alt="MQTT Plus Wildcard" width="70%"}
+
+## MQTT Topics - The SYS Namespace
+
+![](images/mqttsys.png){fig-alt="MQTT System Namespace" width="100%"}
+
+## MQTT QoS
+
+![](images/mqttqos.png){fig-alt="MQTT Qos" width="100%"}
+
+## MQTT QoS
+
+![](images/mqttflags.jpeg){fig-alt="MQTT Flags" width="100%"}
+
